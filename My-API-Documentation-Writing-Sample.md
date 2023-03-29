@@ -32,4 +32,55 @@ As a developer, you can use the Stripe API to:
 
 The goal of this document is to describe one of the available functionalities, with the intent of building a bigger portfolio in the future.
 
-- 
+### Balance
+
+Use the 'Balance' functionality to find out the remaining balance available on a credit card.
+`GET `operation is possible only for this request. 
+End-point for this operation:
+
+`{{baseUrl}}/v1/balance`
+
+#### Responses
+
+If the operation is successful, the standard return response code is 
+
+- Response Code `200: OK`
+
+`{ "object": "balance",
+    "available": [
+        {
+            "amount": 0,
+            "currency": "gbp",
+            "source_types": {
+                "card": 0
+            }
+        }
+    ],
+    "livemode": false,
+    "pending": [
+        {
+            "amount": 0,
+            "currency": "gbp",
+            "source_types": {
+                "card": 0
+            }
+        }
+    ]
+}`
+
+- If the response is unsuccessful, the standard report code is:
+
+Response Code: `400 Bad Request`
+
+`{
+    "error": {
+        "message": "This property cannot be expanded (<string>).",
+        "request_log_url": "https://dashboard.stripe.com/test/logs/req_zkiDHpJTEPqqyv?t=1680101633",
+        "type": "invalid_request_error"
+    }
+}`
+### Parameters
+
+Here is a sample list of parameters that can be applied to the Balance functionality
+
+`parameter1 `- this is when you should use it: specify if the parameter is optional or mandatory if there are prefixed values and enter an example
